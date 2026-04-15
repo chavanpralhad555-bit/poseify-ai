@@ -1,0 +1,241 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Poppins", sans-serif;
+    --font-body: "Poppins", sans-serif;
+    --font-mono: "Courier New", monospace;
+    --radius: 0.75rem;
+
+    /* Warm cream background */
+    --background: 0.98 0.01 80;
+    --foreground: 0.15 0.02 20;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0.02 20;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0.02 20;
+
+    /* Hot pink primary */
+    --primary: 0.55 0.28 0;
+    --primary-foreground: 1.0 0 0;
+
+    /* Gold accent */
+    --secondary: 0.82 0.16 85;
+    --secondary-foreground: 0.15 0.02 20;
+
+    --muted: 0.95 0.01 60;
+    --muted-foreground: 0.5 0.02 20;
+
+    --accent: 0.82 0.16 85;
+    --accent-foreground: 0.15 0.02 20;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.02 60;
+    --input: 0.88 0.02 60;
+    --ring: 0.55 0.28 0;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0.01 80;
+    --sidebar-foreground: 0.15 0.02 20;
+    --sidebar-primary: 0.55 0.28 0;
+    --sidebar-primary-foreground: 1.0 0 0;
+    --sidebar-accent: 0.95 0.01 60;
+    --sidebar-accent-foreground: 0.5 0.02 20;
+    --sidebar-border: 0.88 0.02 60;
+    --sidebar-ring: 0.55 0.28 0;
+
+    /* Custom brand colors */
+    --hot-pink: #ff1493;
+    --gold: #ffd700;
+    --deep-gold: #ffa500;
+    --cream: #fff8f0;
+    --pink-light: #ffe4f0;
+  }
+
+  .dark {
+    --background: 0.12 0.02 20;
+    --foreground: 0.95 0.01 60;
+    --card: 0.16 0.02 20;
+    --card-foreground: 0.95 0.01 60;
+    --popover: 0.2 0.02 20;
+    --popover-foreground: 0.95 0.01 60;
+
+    --primary: 0.65 0.28 0;
+    --primary-foreground: 0.12 0.02 20;
+
+    --secondary: 0.82 0.16 85;
+    --secondary-foreground: 0.12 0.02 20;
+
+    --muted: 0.22 0.02 20;
+    --muted-foreground: 0.55 0.02 60;
+
+    --accent: 0.82 0.16 85;
+    --accent-foreground: 0.12 0.02 20;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.12 0.02 20;
+
+    --border: 0.28 0.02 20;
+    --input: 0.28 0.02 20;
+    --ring: 0.65 0.28 0;
+
+    --sidebar: 0.16 0.02 20;
+    --sidebar-foreground: 0.95 0.01 60;
+    --sidebar-primary: 0.65 0.28 0;
+    --sidebar-primary-foreground: 0.12 0.02 20;
+    --sidebar-accent: 0.22 0.02 20;
+    --sidebar-accent-foreground: 0.85 0.01 60;
+    --sidebar-border: 0.28 0.02 20;
+    --sidebar-ring: 0.65 0.28 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.6), 0 0 40px
+      rgba(255, 20, 147, 0.3), 0 0 60px rgba(255, 20, 147, 0.1);
+  }
+
+  .neon-glow:hover {
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.8), 0 0 50px
+      rgba(255, 20, 147, 0.4), 0 0 80px rgba(255, 20, 147, 0.2);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #ffd700, #ffa500, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pink-gradient-text {
+    background: linear-gradient(135deg, #ff1493, #ff69b4, #ff1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .brand-gradient {
+    background: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #ffd700 100%);
+  }
+
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(255, 20, 147, 0.2);
+  }
+
+  .watermark-overlay {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(255, 20, 147, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 35px rgba(255, 20, 147, 0.8), 0 0 60px
+        rgba(255, 20, 147, 0.3);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% auto;
+    animation: shimmer 1.5s linear infinite;
+  }
+}
